@@ -1,3 +1,6 @@
-FROM alpine:3.20
-RUN echo "built in the GitHub runner" > /app.txt
-CMD ["cat", "/app.txt"]
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev
+COPY server.js ./
+CMD ["node", "server.js"]
