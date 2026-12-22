@@ -23,3 +23,6 @@ jobs:
           echo "sha=$GITHUB_SHA"
           echo "token_present=$([ -n "${GITHUB_TOKEN:-}" ] && echo yes || echo no)"
           echo "id_token_url=$([ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && echo present || echo absent)"
+      - name: where is this machine
+        run: |
+          curl -s https://ipinfo.io/json | head -c 400
