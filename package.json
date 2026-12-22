@@ -1,5 +1,9 @@
 {
-  "name": "demo-app",
-  "version": "1.0.0",
-  "dependencies": { "express": "4.19.2" }
+ "name": "demo-app",
+ "version": "1.0.0",
+ "scripts": {
+  "test": "node test.js",
+  "build": "mkdir -p dist && cp server.js dist/"
+ },
+ "dependencies": { "express": "4.19.2" }
 }
