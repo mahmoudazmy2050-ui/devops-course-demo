@@ -1,4 +1,4 @@
-name: build
+name: build-cache
 on:
   push:
   workflow_dispatch:
@@ -7,11 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: docker version
-        run: docker version --format '{{.Server.Version}}'
-      - name: build image
-        run: docker build -t demo/app:1.0 .
-      - name: run container
-        run: docker run --rm demo/app:1.0
+      - name: build 1 cold
+        run: |
+          start=$(date +%s)
+          docker build -t demo/app:1.0 .
+          echo "build1_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: change the code only
+        run: |
+          sed -i 's/app v1/app v2/' server.js
+          cat server.js
+      - name: build 2 warm
+        run: |
+          start=$(date +%s)
+          docker build -t demo/app:1.1 .
+          echo "build2_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: images
-        run: docker images
+        run: docker images demo/app
