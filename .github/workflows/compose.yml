@@ -1,0 +1,21 @@
+name: compose
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose version
+        run: docker compose version
+      - name: up
+        run: docker compose up -d
+      - name: ps
+        run: docker compose ps
+      - name: call the app through the gateway port
+        run: curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/
+      - name: logs
+        run: docker compose logs --tail=5
+      - name: down
+        run: docker compose down
