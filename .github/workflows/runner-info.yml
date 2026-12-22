@@ -1,0 +1,25 @@
+name: runner-info
+on:
+  push:
+    branches: [main]
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: machine
+        run: |
+          hostname
+          uname -a
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          free -h
+          df -h /
+      - name: region and identity
+        run: |
+          echo "region=${AZURE_REGION:-unknown}"
+          echo "runner_name=$RUNNER_NAME"
+          echo "run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"
+          echo "workflow=$GITHUB_WORKFLOW repo=$GITHUB_REPOSITORY"
+          echo "image=${ImageOS:-} ${ImageVersion:-}"
+          echo "sha=$GITHUB_SHA"
+          echo "token_present=$([ -n "${GITHUB_TOKEN:-}" ] && echo yes || echo no)"
+          echo "id_token_url=$([ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && echo present || echo absent)"
